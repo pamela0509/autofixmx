@@ -810,16 +810,27 @@ const AuthManager = {
     return localStorage.getItem('isAuthenticated') === 'true';
   },
 
+  // Verificar si el usuario es administrador
+  isAdmin: () => {
+    return localStorage.getItem('userRole') === 'admin';
+  },
+
   // Establecer usuario como autenticado
   setAuthenticated: (value) => {
     localStorage.setItem('isAuthenticated', value ? 'true' : 'false');
     updateAuthUI();
   },
 
+  // Establecer rol de administrador
+  setAdmin: (value) => {
+    localStorage.setItem('userRole', value ? 'admin' : 'user');
+  },
+
   // Cerrar sesión
   logout: () => {
     localStorage.removeItem('isAuthenticated');
     localStorage.removeItem('userEmail');
+    localStorage.removeItem('userRole');
     updateAuthUI();
   }
 };
